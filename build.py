@@ -19,9 +19,9 @@ ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
 DIST = ROOT / "dist"
 SITE = "https://cintu07.github.io"
-NAME = "pawan"
-TAGLINE = "long posts on ml infra, databases and inference, and the bugs in between."
-GOOD_AT = "ml infra, databases, inference"
+NAME = "pavan"
+TAGLINE = "ai safety, gpus and inference, and sometimes databases. long posts, and the bugs in between."
+GOOD_AT = "ai safety, gpus, inference"
 LANGUAGES = "rust, go, typescript"
 # Moving between pages swaps the header, the page and the footer in place instead of loading a new document.
 # That is what lets the song play on through a click: the player sits outside what is swapped, so the browser
@@ -255,7 +255,7 @@ def esc(text):
 
 GITHUB = "https://github.com/Cintu07"
 EMAIL = "pawankalyan1892@gmail.com"
-JA = "パワン"   # pawan in katakana; the first sound, パ, is the mark in the corner
+JA = "パヴァン"   # pavan in katakana; the first sound, パ, is the mark in the corner
 
 SOCIALS = [
     ("x", "https://x.com/pawankalyandev"),
@@ -265,22 +265,23 @@ SOCIALS = [
 
 # the person behind the site, as search engines and answer engines read it. sameAs is what ties the blog,
 # pawann.dev, github and x together as one person, so a search for any of the names finds the same one.
-FULL_NAME = "Pawan Kalyan"
-HOME_TITLE = "pawan kalyan (cintu07) · ml infra, databases, inference"
+FULL_NAME = "Pavan Kalyan"
+HOME_TITLE = "pavan kalyan (cintu07) · ai safety, gpus, inference"
 PERSON = {
     "@type": "Person",
     "@id": "https://pawann.dev/#person",
     "name": FULL_NAME,
-    "alternateName": ["pawan", "Cintu07", "pawann", "pawankalyandev"],
+    "alternateName": ["pavan", "Pawan Kalyan", "pawan", "Cintu07", "pawann", "pawankalyandev"],
     "url": "https://pawann.dev",
     "image": "https://github.com/Cintu07.png",
-    "description": "software engineer who writes about ml infra, databases and inference, and builds seams, a diff viewer written in x86-64 assembly and webassembly.",
-    "knowsAbout": ["ML infrastructure", "inference", "databases", "CUDA", "x86-64 assembly", "WebAssembly", "WebGL", "diff algorithms"],
+    "description": "software engineer working on ai safety, gpus and inference, and sometimes databases.",
+    "knowsAbout": ["AI safety", "mechanistic interpretability", "GPUs", "CUDA", "inference", "databases"],
     "sameAs": [GITHUB, SITE, "https://pawann.dev", "https://x.com/pawankalyandev",
                "https://www.linkedin.com/in/pavankalyan-kolagani/"],
 }
 # projects worth naming in llms.txt and the sitemap
 PROJECTS = [
+    ("ragpatch", "https://github.com/Cintu07/ragpatch", "eap ig edge scores for the mib circuit track, the same scores as the reference 4.6x to 11.2x faster on one 8 gb laptop gpu."),
     ("seams", "https://cintu07.github.io/seams/", "a diff viewer for files too big for everything else. the line diff engine is hand-written x86-64 assembly and webassembly, the view is drawn with webgl. a million-line diff opens in 0.19 s; a cli, a browser library and a github pull request extension."),
     ("ciot", "https://github.com/Cintu07/ciot", "cpu inference for ternary neural nets in plain c++ and simd, with no dependencies."),
     ("hiraishin", "https://github.com/Cintu07/hiraishin", "lossless speculative decoding for an 8b model on an 8 gb laptop gpu."),
@@ -666,7 +667,7 @@ def layout(*, title, description, path, body, nav, og_image=DEFAULT_OG, article=
     music = player()
     socials = "".join(f'<a href="{href}"{"" if href.startswith("mailto:") else " rel=\"me noreferrer\""}>{label}</a>' for label, href in SOCIALS)
     header_html = f"""<header>
-<a class="home" href="/"><span class="ja" lang="ja">{JA[0]}</span>pawan.2026</a>
+<a class="home" href="/"><span class="ja" lang="ja">{JA[0]}</span>pavan.2026</a>
 <nav>{links}{THEME_BUTTON}</nav>
 <div class="ribbon" aria-hidden="true"></div>
 </header>
@@ -681,7 +682,7 @@ def layout(*, title, description, path, body, nav, og_image=DEFAULT_OG, article=
 <dt>to:</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
 <dt>enc:</dt><dd><a href="/archive/">the window version, nov 2026</a></dd>
 </dl>
-<p class="yours">yours,<b>pawan kalyan</b></p>
+<p class="yours">yours,<b>pavan kalyan</b></p>
 </div>
 </div>
 <p class="closing"><span>old memory of new time ....</span><span>{folio}</span></p>
@@ -853,7 +854,7 @@ def tome(b, big=False):
     return f"""<a class="tome{" big" if big else ""}" href="{href}"{" download" if big else ""} aria-label="{"download" if big else "open"} {esc(b["title"])}">
 <span class="tome-body" aria-hidden="true">
 <span class="tome-back"></span><span class="tome-edge"></span><span class="tome-spine"><i>{esc(b["title"])}</i></span>
-<span class="tome-leaf"><b>{esc(b["title"])}</b><em>pawan kalyan</em><small>{pages}</small></span>
+<span class="tome-leaf"><b>{esc(b["title"])}</b><em>pavan kalyan</em><small>{pages}</small></span>
 <span class="tome-page p3"></span><span class="tome-page p2"></span><span class="tome-page p1"></span>
 <span class="tome-cover"><img src="{src}" alt="" loading="lazy" decoding="async"><span class="inside"></span></span>
 </span>
@@ -1036,8 +1037,8 @@ def home(posts, entries):
         [f'<a href="{href}" rel="me noreferrer">{label}</a>' for label, href in SOCIALS if not href.startswith("mailto:")]
         + [f'<a href="{GITHUB}" rel="me noreferrer">github</a>', '<a href="https://pawann.dev">pawann.dev</a>'])
     body = f"""<main class="home">
-<h1 class="title">pawan kalyan<span class="ja" lang="ja">{JA}</span></h1>
-<p class="lede"><span class="words">i'm pawan. i build database and inference stuff and break it a lot. this is where i write down why.</span><span class="caret" aria-hidden="true"></span></p>
+<h1 class="title">pavan kalyan<span class="ja" lang="ja">{JA}</span></h1>
+<p class="lede"><span class="words">ai safety, gpus and inference. sometimes databases.</span><span class="caret" aria-hidden="true"></span></p>
 <dl class="facts">
 <dt>good at</dt><dd>{GOOD_AT}</dd>
 <dt>languages</dt><dd>{LANGUAGES}</dd>
@@ -1207,7 +1208,7 @@ def llms_txt(posts):
     socials = "\n".join(f"- {label}: {href}" for label, href in SOCIALS if not href.startswith("mailto:"))
     text = f"""# {FULL_NAME} (Cintu07)
 
-> {FULL_NAME}, Cintu07 on github, is a self-taught software engineer working on ml infra, inference and databases. this is the blog; the portfolio is https://pawann.dev. projects include seams, a diff viewer whose engine is written by hand in x86-64 assembly and webassembly, and merged pull requests in tinygrad, apache arrow-rs and helix-db.
+> {FULL_NAME}, Cintu07 on github, is a self-taught software engineer working on ai safety, gpus and inference, and sometimes databases. this is the blog; the portfolio is https://pawann.dev. projects include seams, a diff viewer whose engine is written by hand in x86-64 assembly and webassembly, and merged pull requests in tinygrad, apache arrow-rs and helix-db.
 
 ## projects
 

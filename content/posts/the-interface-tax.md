@@ -4,7 +4,7 @@ date: 2026-10-04
 description: inference larping maybe?
 tags: gpu, performance, ml compilers, tinygrad, vulkan
 ---
-october 2026 / pawan
+october 2026 / pavan
 
 every perf conversation i see online starts at the kernel. someone made a matmul faster, someone rewrote softmax in triton, someone posted a speedup graph with a nice green bar. and i get it, kernels are the fun part. but the more time i spend inside this stuff, the more i believe the kernel is rarely what decides how fast your program is. the first thing that decides it is the interface you describe the work through, and almost nobody questions that part.
 

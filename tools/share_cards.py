@@ -110,13 +110,13 @@ def esc(text):
 def page(right, body, side):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 <div class="ribbon"></div>
-<div class="sheet"><div class="head"><span><span class="mark" lang="ja">{build.JA[0]}</span>pawan.2026</span><span>{esc(right)}</span></div>
+<div class="sheet"><div class="head"><span><span class="mark" lang="ja">{build.JA[0]}</span>pavan.2026</span><span>{esc(right)}</span></div>
 {body}</div>
 {side}
 <script>{FIT}</script></body></html>"""
 
 
-def note(first="pawan kalyan", *rest):
+def note(first="pavan kalyan", *rest):
     lines = "".join(f"<span>{esc(line)}</span>" for line in rest or ["cintu07.github.io"])
     return f'<div class="note"><b>{esc(first)}</b>{lines}</div>'
 
@@ -137,9 +137,9 @@ def text_card(right, meta, title, desc, side=None):
 def home_card(posts, books, pictures):
     n = len(posts)
     latest = [(f"{n - i:02d}.", p.title.lower(), p.date.strftime("%d.%m.%y")) for i, p in enumerate(posts[:4])]
-    body = f"""<p class="meta">long posts on ml infra, databases and inference</p>
-<h1 class="home">pawan kalyan<span class="ja" lang="ja">{build.JA}</span></h1>
-<p class="desc" style="margin-top:10px">i build database and inference stuff and break it a lot. this is where i write down why.<span class="caret"></span></p>
+    body = f"""<p class="meta">long posts, and the bugs in between</p>
+<h1 class="home">pavan kalyan<span class="ja" lang="ja">{build.JA}</span></h1>
+<p class="desc" style="margin-top:10px">ai safety, gpus and inference. sometimes databases.<span class="caret"></span></p>
 {rows(latest)}"""
     side = note("cintu07.github.io", f"{n} sheets, {len(books)} books,", f"{len(pictures)} pictures pinned up")
     return page("writing, papers, books, gallery", body, side)
@@ -149,7 +149,7 @@ def gallery_card(pictures):
     thumbs = "".join(f'<img src="{thumb(g)}" alt="">' for g in pictures[:12])
     body = f"""<p class="meta">prints, stamps, pixel art</p><h1 class="title">gallery</h1>
 <div class="wall">{thumbs}</div>"""
-    return page("gallery", body, note("pawan kalyan", f"{len(pictures)} pictures", "cintu07.github.io"))
+    return page("gallery", body, note("pavan kalyan", f"{len(pictures)} pictures", "cintu07.github.io"))
 
 
 def thumb(g):

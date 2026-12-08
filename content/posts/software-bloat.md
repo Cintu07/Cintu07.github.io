@@ -4,7 +4,7 @@ date: 2026-11-24
 description: a browser tab holding hundreds of megabytes isn't worth mentioning anymore. on bloat, browsers, cheap hardware that belongs to somebody else, and ai that won't stay out of the way.
 tags: software, performance, browsers, essay
 ---
-november 2026 / pawan
+november 2026 / pavan
 
 something about modern computing has been bothering me for a while. we have remarkably fast processors, storage that would have seemed absurd twenty years ago, powerful gpus and decades of operating system engineering behind us. yet opening a browser, a code editor and a handful of everyday applications can still make a reasonably capable computer struggle. somewhere along the way, this became an unremarkable part of using a computer.
 

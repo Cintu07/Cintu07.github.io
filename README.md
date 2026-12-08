@@ -1,4 +1,4 @@
-# pawan
+# pavan
 
 my blog, at https://cintu07.github.io. long posts, the papers i implement, and books when there is one.
 
