@@ -377,8 +377,6 @@ main:focus { outline: none; }
   .wall a { padding: 0.5rem; }
   .wall figcaption { flex-direction: column; gap: 0; }
   .prose { font-size: 1.06em; }
-  /* forty letters a line is too few to justify: set it ragged, which reads cleaner on a phone */
-  .prose p, .prose li { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
   .prose pre, .prose .hl pre { font-size: 0.66em; padding: 0.8rem; }
   .prose figure { margin-inline: calc(-1 * var(--pad)); overflow-x: auto; }
   .prose figure img { width: 34rem; max-width: none; margin-inline: var(--pad); }
