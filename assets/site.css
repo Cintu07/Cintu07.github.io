@@ -186,9 +186,10 @@ main.post h1, main.page h1 { margin: 2.6rem 0 0.5rem; font: 700 clamp(1.4rem, 1.
 .standfirst p { margin: 0; }
 .lede-small { margin: -0.1rem 0 2.2rem; color: var(--ink-faint); }
 
-/* long reading is set in the serif, edge to edge, never hyphenated */
+/* long reading is set in the serif, edge to edge. justified type needs hyphens, the way a typeset page has
+   them, or the spaces open into rivers next to every bit of code. only long words break, and never twice running */
 .prose { min-width: 0; font: 400 1.12em/1.72 var(--serif); text-transform: none; }
-.prose p, .prose li { text-align: justify; text-justify: inter-word; hyphens: none; -webkit-hyphens: none; }
+.prose p, .prose li { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 3; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 3; hyphenate-limit-lines: 1; text-wrap: pretty; }
 .prose h2, .prose h3 { font-family: var(--type); font-weight: 700; color: var(--ink); line-height: 1.3; text-transform: lowercase; }
 .prose h2 { margin: 2.6rem 0 0.8rem; font-size: 1.12em; padding-bottom: 0.3rem; border-bottom: 1px dashed var(--ink-faint); }
 .prose h3 { margin: 2rem 0 0.5rem; font-size: 1em; }
@@ -376,6 +377,8 @@ main:focus { outline: none; }
   .wall a { padding: 0.5rem; }
   .wall figcaption { flex-direction: column; gap: 0; }
   .prose { font-size: 1.06em; }
+  /* forty letters a line is too few to justify: set it ragged, which reads cleaner on a phone */
+  .prose p, .prose li { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
   .prose pre, .prose .hl pre { font-size: 0.66em; padding: 0.8rem; }
   .prose figure { margin-inline: calc(-1 * var(--pad)); overflow-x: auto; }
   .prose figure img { width: 34rem; max-width: none; margin-inline: var(--pad); }
