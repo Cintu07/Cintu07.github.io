@@ -356,9 +356,10 @@ COPY_JS = r"""(function () {
 })();"""
 
 # The song starts by itself when a page opens. A browser will not play sound before the visitor has touched
-# the page, so when it refuses the song is started muted, which is always allowed, and the first tap, click or
-# key press anywhere turns the sound on. It plays until someone pauses it, and a pause stays a pause. The
-# choice and the place in the song survive a reload. Nothing here runs without a track.
+# the page, so when it refuses, the button shows the song as on and the first tap, click or key press anywhere
+# starts it. Until then not a byte of it is fetched: the file is 5.7 MB, and a muted song costs the same
+# download as a loud one. It plays until someone pauses it, and a pause stays a pause. The choice and the
+# place in the song survive a reload. Nothing here runs without a track.
 MUSIC_JS = """(function () {
 function boot() {
   var audio = document.getElementById("music-audio"), btn = document.getElementById("music");
@@ -366,38 +367,26 @@ function boot() {
   var KEY = "pawan-music", st = { on: true, t: 0 };
   try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
-  var silent = false; // running, but muted, because the browser has not allowed sound yet
+  var waiting = false; // on, but the browser wants a touch before it gives sound, so nothing is loaded yet
   function paint(playing) {
     btn.classList.toggle("playing", playing);
-    btn.classList.toggle("silent", playing && silent);
+    btn.classList.toggle("silent", playing && waiting);
     btn.setAttribute("aria-pressed", playing ? "true" : "false");
-    btn.setAttribute("aria-label", silent ? "turn the sound on" : playing ? "pause music" : "play music");
+    btn.setAttribute("aria-label", waiting ? "turn the sound on" : playing ? "pause music" : "play music");
   }
   // the inputs a browser counts as a touch. a scroll or a hover is not one, and neither is the start of a touch
   var triggers = ["pointerdown", "mousedown", "touchend", "keydown", "click"];
   function arm() { triggers.forEach(function (n) { document.addEventListener(n, onTouch, { passive: true }); }); }
   function disarm() { triggers.forEach(function (n) { document.removeEventListener(n, onTouch); }); }
-  function sound() { // the song is already going, so a tap only has to give it its sound
-    silent = false;
-    audio.muted = false;
-    if (audio.paused) { paint(false); return; } // the browser stopped it as it was unmuted: leave it for the next tap
-    disarm();
-    paint(true);
-  }
   function onTouch(e) {
     if (btn.contains(e.target) || !st.on) return;
-    if (silent) sound(); else start();
+    start();
   }
   function start() {
-    silent = false;
-    audio.muted = false;
+    // a refused play() is turned down before the browser loads anything, so a visitor who never
+    // touches the page never downloads the song
     var p = audio.play();
-    if (p && p.then) p.then(function () { paint(true); disarm(); }, function () {
-      // no sound until the page has been touched. a muted song is allowed, so run it that way and wait for the touch
-      audio.muted = true;
-      var q = audio.play();
-      if (q && q.then) q.then(function () { silent = true; paint(true); }, function () { silent = false; paint(false); });
-    });
+    if (p && p.then) p.then(function () { waiting = false; paint(true); disarm(); }, function () { waiting = true; paint(true); });
   }
   audio.volume = 0.35;
   audio.addEventListener("loadedmetadata", function () {
@@ -405,7 +394,7 @@ function boot() {
   }, { once: true });
   audio.addEventListener("error", function () { btn.hidden = true; });
   // if the browser pauses it anyway, say so, and try again at the next touch
-  audio.addEventListener("pause", function () { silent = false; paint(false); if (st.on) arm(); });
+  audio.addEventListener("pause", function () { waiting = false; paint(false); if (st.on) arm(); });
   var last = 0;
   audio.addEventListener("timeupdate", function () {
     var now = Date.now();
@@ -413,8 +402,7 @@ function boot() {
   });
   window.addEventListener("pagehide", function () { st.t = audio.currentTime; persist(); });
   btn.addEventListener("click", function () {
-    if (silent) { st.on = true; persist(); sound(); }
-    else if (audio.paused) { st.on = true; persist(); start(); }
+    if (waiting || audio.paused) { st.on = true; persist(); start(); }
     else { st.on = false; persist(); audio.pause(); paint(false); }
   });
   btn.hidden = false;
@@ -442,7 +430,7 @@ def player():
 <svg class="play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
 <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </button>
-<audio id="music-audio" src="{src}" preload="metadata" loop></audio>
+<audio id="music-audio" src="{src}" preload="none" loop></audio>
 <script>{MUSIC_JS}</script>
 """
 
