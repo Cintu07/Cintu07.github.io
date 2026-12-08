@@ -88,4 +88,4 @@ i'd like to see resource efficiency become something we take pride in again. not
 
 we're quite good at celebrating what new software can do. perhaps we ought to spend a little more time considering what it costs to do it.
 
-first posted [on x](https://x.com/pawankalyandev/status/2125237640152928426). it's also why [tinyphi](https://tinyphi.vercel.app) exists.
+first posted [on x](https://x.com/pawankalyandev/status/2125237640152928426). it's also why [tinyphi](https://tinyphi.tech) exists.
