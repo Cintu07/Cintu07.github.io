@@ -234,8 +234,17 @@ main.post h1, main.page h1 { margin: 2.6rem 0 0.5rem; font: 700 clamp(1.4rem, 1.
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) .prose figure img { filter: invert(1) hue-rotate(180deg); } }
 /* photographs and memes keep their colours at night and sit at one medium size, centred.
    name the file photo-* or meme-* to get this */
-:root[data-theme="dark"] .prose figure img:is([src*="/photo-"], [src*="/meme-"]) { filter: none; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) .prose figure img:is([src*="/photo-"], [src*="/meme-"]) { filter: none; } }
+:root[data-theme="dark"] .prose figure img:is([src*="/photo-"], [src*="/meme-"], [src*="-gallery"], .for-night) { filter: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .prose figure img:is([src*="/photo-"], [src*="/meme-"], [src*="-gallery"], .for-night) { filter: none; } }
+/* figures with screenshots inside have a night copy instead of being inverted; one of the pair shows */
+.prose .for-day { display: block; }
+.prose .for-night { display: none; }
+:root[data-theme="dark"] .prose .for-day { display: none; }
+:root[data-theme="dark"] .prose .for-night { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .prose .for-day { display: none; }
+  :root:not([data-theme]) .prose .for-night { display: block; }
+}
 .prose figure img:is([src*="/photo-"], [src*="/meme-"]) { width: 100%; max-width: 30rem; margin-inline: auto; }
 .endmark { margin: 3rem 0 0; text-align: center; color: var(--ink-faint); letter-spacing: 0.4em; }
 .tags { margin-top: 1.6rem; color: var(--ink-faint); text-align: center; }

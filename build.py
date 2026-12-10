@@ -222,6 +222,12 @@ def figure(m):
     webp = re.sub(r"\.(png|jpe?g)$", ".webp", src)
     if webp != src and (ROOT / webp.lstrip("/")).exists():
         img = f'<picture><source type="image/webp" srcset="{webp}">{img}</picture>'
+    # a figure with screenshots inside has its own night copy (tools/transparent_figures.py) instead of
+    # being inverted. both are in the page; the css shows one, and the hidden lazy one is never fetched
+    dark = re.sub(r"\.(png|jpe?g|webp)$", "-dark.webp", src)
+    if dark != src and (ROOT / dark.lstrip("/")).exists():
+        img = (f'<span class="for-day">{img}</span>'
+               f'<img class="for-night" src="{dark}" alt="{alt}"{svg_size(src)} loading="lazy" decoding="async">')
     return f'<figure>{img}{caption}</figure>'
 
 
