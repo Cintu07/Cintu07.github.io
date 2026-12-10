@@ -232,6 +232,11 @@ main.post h1, main.page h1 { margin: 2.6rem 0 0.5rem; font: 700 clamp(1.4rem, 1.
 .hl .err { color: inherit; background: none; border: 0; }
 :root[data-theme="dark"] .prose figure img { filter: invert(1) hue-rotate(180deg); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) .prose figure img { filter: invert(1) hue-rotate(180deg); } }
+/* photographs and memes keep their colours at night and sit at one medium size, centred.
+   name the file photo-* or meme-* to get this */
+:root[data-theme="dark"] .prose figure img:is([src*="/photo-"], [src*="/meme-"]) { filter: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .prose figure img:is([src*="/photo-"], [src*="/meme-"]) { filter: none; } }
+.prose figure img:is([src*="/photo-"], [src*="/meme-"]) { width: 100%; max-width: 30rem; margin-inline: auto; }
 .endmark { margin: 3rem 0 0; text-align: center; color: var(--ink-faint); letter-spacing: 0.4em; }
 .tags { margin-top: 1.6rem; color: var(--ink-faint); text-align: center; }
 .more { margin-top: 1rem; }
@@ -380,6 +385,8 @@ main:focus { outline: none; }
   .prose pre, .prose .hl pre { font-size: 0.66em; padding: 0.8rem; }
   .prose figure { margin-inline: calc(-1 * var(--pad)); overflow-x: auto; }
   .prose figure img { width: 34rem; max-width: none; margin-inline: var(--pad); }
+  /* a photo or a meme has no small print to scroll for, so it fits the screen */
+  .prose figure img[src*="/photo-"], .prose figure img[src*="/meme-"] { width: calc(100% - 2 * var(--pad)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

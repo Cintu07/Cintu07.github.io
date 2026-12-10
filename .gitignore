@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 dist/
+
+# source photos for tools/engineering_standard_figures.py; the rendered figures are in assets/img
+tools/engineering-standard-photos/
