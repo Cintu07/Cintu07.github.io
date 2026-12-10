@@ -1153,6 +1153,10 @@ def posts_json(posts):
             "minutes": p.minutes,
             "url": SITE + p.url,
             "markdown": body,
+            # the post as this site renders it, so pawann.dev can show the same figures, tables and code.
+            # root links (images, other posts) point back here
+            "standfirst": p.standfirst or "",
+            "html": re.sub(r'((?:src|srcset|href)=")/(?!/)', lambda m: m.group(1) + SITE + "/", p.html),
         })
     write("/posts.json", json.dumps(out, ensure_ascii=False))
 
