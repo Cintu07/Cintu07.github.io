@@ -216,21 +216,22 @@ def svg_size(src):
 
 
 # a film in a post is written like a picture, ![caption](/assets/film/name.mp4), with its still next to it as
-# name.jpg. it plays by itself while it is on screen and stops when it is not. the still loads as the reader
-# gets near it, and that is what sets the film going, because pawann.dev shows the same html and runs attribute
-# handlers but not scripts. the still stays underneath, so there is a picture until the film arrives.
+# name.jpg. it plays by itself while it is on screen and stops when it is not. the still's load event sets
+# that up, because pawann.dev shows the same html and runs attribute handlers but not scripts. so stills are not
+# lazy, a late one would wait behind the films. the film itself downloads when the reader is about a screen away.
 FILM_CSS = """<style>
 .film { position: relative; background: #000; border-radius: 2px; overflow: hidden; }
 .prose .film img { display: block; width: 100%; max-width: none; height: auto; margin: 0; filter: none !important; }
 .film video { position: absolute; inset: 0; width: 100%; height: 100%; }
 </style>"""
-FILM_JS = ("var v=this.nextElementSibling;v.muted=true;v.preload='auto';new IntersectionObserver(function(e){"
-           "if(e[e.length-1].isIntersecting)v.play().catch(function(){});else v.pause()},{threshold:.2}).observe(v)")
+FILM_JS = ("var v=this.nextElementSibling,on=function(f,o){new IntersectionObserver(function(e){f(e[e.length-1].isIntersecting)},o).observe(v)};v.muted=true;"
+           "on(function(y){if(y)v.preload='auto'},{rootMargin:'900px'});"
+           "on(function(y){if(y)v.play().catch(function(){});else v.pause()},{threshold:.2})")
 
 
 def film(alt, src):
     still = src[:-4] + ".jpg"
-    return (f'<figure><div class="film"><img src="{still}" alt=""{svg_size(still)} loading="lazy" decoding="async" onload="{FILM_JS}">'
+    return (f'<figure><div class="film"><img src="{still}" alt=""{svg_size(still)} decoding="async" onload="{FILM_JS}">'
             f'<video src="{src}" aria-label="{alt}" onclick="this.paused?this.play():this.pause()" loop muted playsinline preload="none"></video></div>'
             f'<figcaption>{alt}</figcaption></figure>')
 
