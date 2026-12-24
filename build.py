@@ -224,7 +224,7 @@ FILM_CSS = """<style>
 .prose .film img { display: block; width: 100%; max-width: none; height: auto; margin: 0; filter: none !important; }
 .film video { position: absolute; inset: 0; width: 100%; height: 100%; }
 </style>"""
-FILM_JS = ("var v=this.nextElementSibling;v.muted=true;new IntersectionObserver(function(e){"
+FILM_JS = ("var v=this.nextElementSibling;v.muted=true;v.preload='auto';new IntersectionObserver(function(e){"
            "if(e[e.length-1].isIntersecting)v.play().catch(function(){});else v.pause()},{threshold:.2}).observe(v)")
 
 
