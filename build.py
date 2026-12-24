@@ -239,7 +239,7 @@ def film(alt, src):
             f'<img src="{still}" alt=""{svg_size(still)} loading="lazy" decoding="async"><span></span></button><figcaption>{alt}</figcaption></figure>'
             f'<div class="film-window" popover id="{name}" ontoggle="var v=this.querySelector(\'video\');if(event.newState===\'open\')v.play().catch(function(){{}});else v.pause()">'
             f'<button type="button" popovertarget="{name}" popovertargetaction="hide" aria-label="close the film">&#215;</button>'
-            f'<video src="{src}" controls loop muted playsinline preload="none"></video></div>')
+            f'<video src="{src}" poster="{SITE}{still}" controls loop muted playsinline preload="none"></video></div>')
 
 
 def figure(m):
