@@ -7,7 +7,7 @@ cover: /assets/img/shero/cover.jpg
 ---
 shero is a program i wrote that works out the shape of a small square of glass. you shine a red laser through the glass and hold a screen behind it. at 40 mm the screen shows a rider on a horse, standing still. move it back 12 mm and the same horse is running, and every 12 mm after that it's a bit further into its stride, until you've gone through twelve pictures. nothing in the glass moves.
 
-![twelve horses out of one piece of glass. press it to watch](/assets/film/horse.mp4)
+![horse. twelve pictures out of one piece of glass](/assets/film/horse.mp4)
 
 before you get excited, nobody has made this glass. everything here is light worked out by a program, on my laptop. i'll get to what that leaves out.
 
@@ -31,7 +31,7 @@ yeah, it's gradient descent, the same thing that trains a neural network, except
 
 you can watch it happen. this one is a single picture, hokusai's great wave in negative, and while it forms every frame of the film is one step of the solve. it starts from random glass and you can read it after about a second. at the end i slide the screen away and it falls apart again.
 
-![random glass turning into the great wave, one step per frame](/assets/film/wave.mp4)
+![wave. random glass turning into a picture, one step per frame](/assets/film/wave.mp4)
 
 to get light from the glass to the screen, the program splits the wave into millions of flat waves, each going in its own direction. flat waves are easy, because travelling only turns their phase by an amount you can write down. then it adds them all back up. the splitting and the adding are fast fourier transforms, ffts, and nearly all of the time goes into those.
 
@@ -129,17 +129,23 @@ in the films a camera leaves the screen and flies around in the light. what you 
 
 this one is a forest cut into eight sheets, 13 mm apart, and the camera goes down the middle.
 
-![a forest at eight distances. i turned the rider up a bit so you can find them](/assets/film/forest.mp4)
+![forest. eight sheets of trees, and i turned the rider up a bit so you can find them](/assets/film/forest.mp4)
 
-there was supposed to be a full moon behind the trees. the solver refused. that light was worth more to it somewhere else, so it left the moon black and still gave itself 17 db for it, because most of that picture is black sky anyway. so yeah, that's another way the score lies, and i haven't fixed that one. i gave the moon its own glass.
+there was supposed to be a full moon behind the trees. the solver refused. that light was worth more to it somewhere else, so it left the moon black and still gave itself 17 db for it, because most of that picture is black sky anyway. so yeah, that's another way the score lies.
 
-![seven phases of the moon in one piece of glass, from nasa's maps](/assets/film/moon.mp4)
+then i put the moon behind ten shrine gates and it went black again.
 
-it's streaky because every phase sits right behind the last one, and light can't turn a corner to get out of the way. i tried thirteen moons first and they tore each other's edges off. seven of them, 22 mm apart, was about as far as i could push it.
+part of it was me asking for something the glass can't do. it can only bend light by about 9 degrees, so a moon right behind a gate has to be lit through the middle of that gate, and i'd asked for the middle to be dark. now the moon is 40 mm behind the last gate, which is far enough for light to come in from above and below the picture. the other part was the score, so you can now tell shero that one picture counts more than the others.
 
-the last one is smoke. i simulated a plume and gave the glass 24 moments of it, 1.5 mm apart. those are close enough to blend, so you move the screen and the smoke climbs.
+![gates. ten pictures of a gate, 10 mm apart, and a moon made from nasa's maps](/assets/film/gates.mp4)
 
-![24 moments of one plume of smoke](/assets/film/smoke.mp4)
+after that i made two more places the same way.
+
+![cathedral. ten arches and a round window](/assets/film/cathedral.mp4)
+
+![city. ten blocks of a street, and a tower 30 mm behind them](/assets/film/city.mp4)
+
+if you look at the last one you can see it straining. there's a blur next to the person with the umbrella, and that's their light still passing through the picture behind them.
 
 ## what's not done
 
