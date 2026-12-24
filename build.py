@@ -215,8 +215,37 @@ def svg_size(src):
     return ""
 
 
+# a film in a post is written like a picture, ![caption](/assets/film/name.mp4), with its still next to it as
+# name.jpg. pressing the still pops a small window over the page. the browser's own popover does the work, so
+# it needs no script, and the css travels with the post because pawann.dev shows the same html.
+FILM_CSS = """<style>
+.film-still { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: pointer; border-radius: 2px; overflow: hidden; }
+.prose .film-still img { display: block; width: 100%; max-width: none; height: auto; margin: 0; filter: none !important; transition: opacity .2s; }
+.film-still:hover img { opacity: .82; }
+.film-still span { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(0, 0, 0, .55); border: 1.5px solid rgba(255, 255, 255, .85); }
+.film-still span::after { content: ""; position: absolute; left: 25px; top: 19px; border-left: 19px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+.film-still:focus-visible { outline: 3px solid #d0402b; outline-offset: 3px; }
+.film-window { width: min(94vw, 900px); max-width: none; margin: auto; padding: 0; border: 0; border-radius: 6px; background: #000; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+.film-window::backdrop { background: rgba(0, 0, 0, .72); }
+.film-window video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+.film-window button { position: absolute; right: 8px; top: 8px; z-index: 1; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; font: 24px/1 system-ui, sans-serif; cursor: pointer; }
+</style>"""
+
+
+def film(alt, src):
+    name = "film-" + Path(src).stem
+    still = src[:-4] + ".jpg"
+    return (f'<figure><button class="film-still" type="button" popovertarget="{name}" aria-label="play the film, {alt}">'
+            f'<img src="{still}" alt=""{svg_size(still)} loading="lazy" decoding="async"><span></span></button><figcaption>{alt}</figcaption></figure>'
+            f'<div class="film-window" popover id="{name}" ontoggle="var v=this.querySelector(\'video\');if(event.newState===\'open\')v.play().catch(function(){{}});else v.pause()">'
+            f'<button type="button" popovertarget="{name}" popovertargetaction="hide" aria-label="close the film">&#215;</button>'
+            f'<video src="{src}" controls loop muted playsinline preload="none"></video></div>')
+
+
 def figure(m):
     alt, src = m.group(1), m.group(2)
+    if src.endswith(".mp4"):
+        return film(alt, src)
     caption = f"<figcaption>{alt}</figcaption>" if alt.strip() else ""
     img = f'<img src="{src}" alt="{alt}"{svg_size(src)} loading="lazy" decoding="async">'
     webp = re.sub(r"\.(png|jpe?g)$", ".webp", src)
@@ -248,6 +277,8 @@ def render(body):
     )
     out = md.convert(body)
     out = re.sub(r'<p><img alt="([^"]*)" src="([^"]*)" ?/></p>', figure, out)
+    if 'class="film-window"' in out:
+        out = FILM_CSS + out
     out = out.replace('<div class="hl"><pre>', '<div class="hl"><button class="copy" type="button" aria-label="copy this code">copy</button><pre>')
     out = re.sub(r"(<table>.*?</table>)", r'<div class="table-wrap">\1</div>', out, flags=re.S)
     return standfirst, out
