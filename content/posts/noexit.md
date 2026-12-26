@@ -6,7 +6,7 @@ tags: cuda, gpu, inference, llm, moe
 ---
 noexit is a cuda kernel that generates text with a language model and never exits. one launch runs every layer of the model, picks the next token, feeds it back in and keeps going, for as many tokens as you ask for. on my laptop, an rtx 5060 with 8 gb, it runs qwen3-0.6b at 4.00 ms per token. vllm runs the same model at 4.57 ms. it also runs granite-3.1-1b-a400m, a mixture of experts model, at 3.25 ms per token, where vllm takes 3.69 ms.
 
-to see why 4.00 ms is good, and why it cannot get much better, it helps to count what the gpu does for one token.
+to see why 4.00 ms is good, and how much better it could get, it helps to count what the gpu does for one token.
 
 qwen3-0.6b has 28 layers, and each layer has four weight matrices. the qkv projection is 4096 by 1024, the output projection (o proj) is 1024 by 2048, the mlp up projection is 6144 by 1024 and the mlp down projection is 1024 by 3072. that is 15.7 million weights per layer and 440 million over all 28. after the last layer comes one more matrix, the lm head, 151,936 by 1024. it gives every word in the vocabulary a score, and the next token is the word with the highest score.
 
@@ -16,7 +16,9 @@ that is the whole problem with batch 1. for every token the gpu has to bring 1.1
 
 1.19 gb / 346 gb/s = 3.44 ms
 
-is the fastest a qwen3-0.6b token can be on this laptop, no matter what code runs it. the peak moves between 270 and 350 gb/s with the power state of the laptop, so i measure it right before every benchmark and keep all the numbers from one session.
+is the fastest a qwen3-0.6b token can be on this laptop with bf16 weights, as long as every token needs its own full read of the model. two things can get under that floor. 4 bit weights make the read smaller, and speculative decoding guesses a few tokens ahead and checks them all in one read. noexit does neither, and neither do the other engines in the table below.
+
+the peak moves between 270 and 350 gb/s with the power state of the laptop, so i measure it right before every benchmark and keep all the numbers from one session.
 
 now speed is one number, how much of the time per token is spent reading. noexit at 4.00 ms is at 3.44 / 4.00 = 86% of peak, and vllm at 4.57 ms is at 75%. these are all the engines i ran, 256 greedy tokens each.
 
@@ -28,7 +30,7 @@ now speed is one number, how much of the time per token is spent reading. noexit
 | transformers, torch.compile | 6.94 | 144 | 50% | 1.73x |
 | transformers, eager | 36.12 | 28 | 10% | 9.03x |
 
-the vllm row also tells you the most anyone could win here. vllm takes 4.57 ms and the floor is 3.44 ms, so a perfect engine would be 4.57 / 3.44 = 1.33x faster than vllm. noexit is 1.14x faster. so the whole fight is over the 1.13 ms between vllm and the floor.
+the vllm row also tells you the most there is to win under the same rules, bf16 weights and one token per read. vllm takes 4.57 ms and the floor is 3.44 ms, so a perfect engine would be 4.57 / 3.44 = 1.33x faster than vllm. noexit is 1.14x faster. so the whole fight is over the 1.13 ms between vllm and the floor.
 
 ![ms per token on the rtx 5060 laptop, batch 1, all from one session](/assets/img/noexit/results.png)
 
